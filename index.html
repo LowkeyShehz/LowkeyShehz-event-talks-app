@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Innovations Summit</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        header {
+            background-color: #333;
+            color: #fff;
+            padding: 1em 0;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+
+        header p {
+            margin: 0.5em 0;
+            font-size: 1.2em;
+        }
+
+        main {
+            padding: 20px;
+            max-width: 960px;
+            margin: 20px auto;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+
+        #search-section {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        #category-search {
+            width: 80%;
+            max-width: 400px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1em;
+        }
+
+        .talk-card, .break-card {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            padding: 15px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .talk-card h3, .break-card h3 {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        .talk-card h2 {
+            color: #0056b3;
+            margin-top: 0;
+            font-size: 1.5em;
+        }
+
+        .break-card h2 {
+            color: #5cb85c;
+            margin-top: 0;
+            font-size: 1.5em;
+        }
+
+        .talk-card p, .break-card p {
+            margin: 5px 0;
+        }
+
+        .talk-card .speakers, .talk-card .categories {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .talk-card .categories span {
+            display: inline-block;
+            background-color: #e0f7fa;
+            color: #007bb5;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Tech Innovations Summit</h1>
+        <p id="event-date">April 18, 2026</p>
+    </header>
+
+    <main>
+        <section id="search-section">
+            <input type="text" id="category-search" placeholder="Search by category...">
+        </section>
+
+        <section id="schedule">
+            <!-- Schedule will be dynamically loaded here by JavaScript -->
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Tech Innovations Summit</p>
+    </footer>
+
+    <script>
+        const eventTitle = "Tech Innovations Summit";
+        const eventDate = "April 18, 2026";
+
+        const talksData = [
+          {
+            id: 'talk1',
+            title: "The Future of AI in Web Development",
+            speakers: ["Alice Johnson"],
+            categories: ["AI", "Web Development"],
+            duration: 60, // minutes
+            description: "Explore how artificial intelligence is reshaping the landscape of web development, from intelligent user interfaces to automated code generation."
+          },
+          {
+            id: 'talk2',
+            title: "Mastering Modern JavaScript Frameworks",
+            speakers: ["Bob Smith", "Carol White"],
+            categories: ["JavaScript", "Frontend", "Frameworks"],
+            duration: 60,
+            description: "A deep dive into the latest features and best practices for popular JavaScript frameworks like React, Vue, and Angular."
+          },
+          {
+            id: 'talk3',
+            title: "Demystifying Cloud-Native Architectures",
+            speakers: ["David Green"],
+            categories: ["Cloud", "Architecture"],
+            duration: 60,
+            description: "Understand the principles and patterns behind building scalable and resilient cloud-native applications."
+          },
+          {
+            id: 'talk4',
+            title: "Cybersecurity Essentials for Developers",
+            speakers: ["Eve Black"],
+            categories: ["Security", "Development"],
+            duration: 60,
+            description: "Learn crucial cybersecurity practices and common vulnerabilities to build more secure software."
+          },
+          {
+            id: 'talk5',
+            title: "Data Science for Engineers: A Practical Guide",
+            speakers: ["Frank Blue", "Grace Red"],
+            categories: ["Data Science", "Machine Learning"],
+            duration: 60,
+            description: "An introduction to data science concepts and tools tailored for software engineers looking to leverage data in their applications."
+          },
+          {
+            id: 'talk6',
+            title: "Optimizing Node.js Performance",
+            speakers: ["Harry Brown"],
+            categories: ["Node.js", "Backend", "Performance"],
+            duration: 60,
+            description: "Techniques and tools to identify and resolve performance bottlenecks in Node.js applications."
+          }
+        ];
+
+        // Schedule Calculation Logic
+        let currentTime = new Date("2026-04-18T10:00:00"); // Start time: 10:00 AM
+        const transitionDurationMs = 10 * 60 * 1000; // 10 minutes in milliseconds
+        const talkDurationMs = 60 * 60 * 1000; // 1 hour in milliseconds
+        const lunchDurationMs = 60 * 60 * 1000; // 1 hour in milliseconds
+
+        const schedule = []; // This will hold both talks and breaks in order
+
+        // Helper to format time
+        const formatTime = (date) => {
+          return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        };
+
+        talksData.forEach((talk, index) => {
+          // Add talk to schedule
+          const talkStartTime = new Date(currentTime);
+          currentTime.setTime(currentTime.getTime() + talkDurationMs);
+          const talkEndTime = new Date(currentTime);
+
+          schedule.push({
+            type: 'talk',
+            details: {
+              ...talk,
+              startTime: formatTime(talkStartTime),
+              endTime: formatTime(talkEndTime)
+            }
+          });
+
+          // Add transition after talk, except after the last talk
+          if (index < talksData.length - 1) {
+            currentTime.setTime(currentTime.getTime() + transitionDurationMs);
+          }
+
+          // Insert lunch break after the 3rd talk (index 2)
+          if (index === 2) {
+            const lunchStartTime = new Date(currentTime);
+            currentTime.setTime(currentTime.getTime() + lunchDurationMs);
+            const lunchEndTime = new Date(currentTime);
+
+            schedule.push({
+              type: 'break',
+              details: {
+                title: "Lunch Break",
+                startTime: formatTime(lunchStartTime),
+                endTime: formatTime(lunchEndTime),
+                description: "Enjoy a delicious lunch!",
+                duration: 60 // minutes
+              }
+            });
+
+            currentTime.setTime(currentTime.getTime() + transitionDurationMs); // Transition after lunch
+          }
+        });
+
+        // DOM Manipulation and Search Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            document.title = eventTitle;
+            document.getElementById('event-date').textContent = eventDate;
+
+            const scheduleContainer = document.getElementById('schedule');
+            const searchInput = document.getElementById('category-search');
+
+            const renderSchedule = (filteredSchedule = schedule) => {
+                scheduleContainer.innerHTML = ''; // Clear previous schedule
+                if (filteredSchedule.length === 0) {
+                    scheduleContainer.innerHTML = '<p>No talks found matching your criteria.</p>';
+                    return;
+                }
+
+                filteredSchedule.forEach(item => {
+                    if (item.type === 'talk') {
+                        const talk = item.details;
+                        const talkCard = document.createElement('div');
+                        talkCard.classList.add('talk-card');
+                        talkCard.innerHTML = `
+                            <h3>${talk.startTime} - ${talk.endTime}</h3>
+                            <h2>${talk.title}</h2>
+                            <p class="speakers">Speakers: ${talk.speakers.join(', ')}</p>
+                            <p class="categories">Categories: ${talk.categories.map(cat => `<span>${cat}</span>`).join('')}</p>
+                            <p class="description">${talk.description}</p>
+                        `;
+                        scheduleContainer.appendChild(talkCard);
+                    } else if (item.type === 'break') {
+                        const breakItem = item.details;
+                        const breakCard = document.createElement('div');
+                        breakCard.classList.add('break-card');
+                        breakCard.innerHTML = `
+                            <h3>${breakItem.startTime} - ${breakItem.endTime}</h3>
+                            <h2>${breakItem.title}</h2>
+                            <p>${breakItem.description}</p>
+                        `;
+                        scheduleContainer.appendChild(breakCard);
+                    }
+                });
+            };
+
+            const filterTalks = (searchTerm) => {
+                const lowerCaseSearchTerm = searchTerm.toLowerCase();
+                if (!lowerCaseSearchTerm) {
+                    renderSchedule(schedule); // Show all if search term is empty
+                    return;
+                }
+
+                const filteredSchedule = schedule.filter(item => {
+                    if (item.type === 'talk') {
+                        return item.details.categories.some(category =>
+                            category.toLowerCase().includes(lowerCaseSearchTerm)
+                        );
+                    }
+                    return false; // Don't filter breaks
+                });
+
+                renderSchedule(filteredSchedule);
+            };
+
+            searchInput.addEventListener('input', (event) => {
+                filterTalks(event.target.value);
+            });
+
+            // Initial render
+            renderSchedule();
+        });
+    </script>
+</body>
+</html>
